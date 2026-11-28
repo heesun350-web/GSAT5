@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSAT 5급 예상문제</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c8343b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GSAT 5급">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정확한 시험장
+   IDEA: OMR 답안지 — 빨간 괘선과 마킹하는 동그라미
+   PICTURE: 풀고 있는 문제지 한 장과 마킹 버블 자체
+   COLOUR and TYPE: OMR 빨강 띠, 종이 흰색, 먹색 / IBM Plex Sans KR
+   LAYOUT: 빨간 상단 띠에 설정, 가운데 문제지, 아래 결과·해설 */
+:root{color-scheme:light dark;--bg:light-dark(#f3f0e9,#121419);--paper:light-dark(#fffefb,#1b1e25);--ink:light-dark(#1a2030,#eceef2);--mute:light-dark(#5b6170,#a3a9b6);--red:light-dark(#c8343b,#ff7d81);--band:light-dark(#c8343b,#5e191e);--rl:light-dark(#f4d6d7,#3e2428);--ok:light-dark(#1d5bd0,#8bb0ff);--okl:light-dark(#e4ecfb,#1c2842);--nol:light-dark(#fbe7e7,#3a2023);--line:light-dark(#e5d3d0,#343843)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+.band{padding:clamp(20px,3.5vw,40px) max(5vw,16px)}
+.wrap{max-width:920px;margin:0 auto}
+.top{background:var(--band);color:#fff;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 28px)}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+.top p{margin:8px 0 18px;opacity:.9}
+.set{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:flex-end}
+fieldset{border:0;margin:0;padding:0}legend{font-size:13px;opacity:.88;margin-bottom:4px;padding:0}
+.seg{display:flex;background:rgba(255,255,255,.16);border-radius:10px;padding:3px}
+.seg button{all:unset;cursor:pointer;min-height:40px;padding:0 13px;border-radius:8px;display:grid;place-items:center;font-size:15px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:#fff;color:#8e1f25;font-weight:700}
+.seg button:focus-visible,.hb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hb{min-height:44px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:2px solid #fff;background:#fff;color:#8e1f25}
+.hb.gh{background:transparent;color:#fff}
+.hb b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#8e1f25;font-size:13px;margin-left:6px;padding:0 6px}
+.sheet{max-width:920px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);box-shadow:0 14px 34px -22px rgba(0,0,0,.35)}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--mute)}
+.tag{border:1px solid var(--red);color:var(--red);border-radius:999px;padding:1px 10px;font-size:13px;white-space:nowrap}
+.clock{margin-left:auto;font-weight:700;color:var(--ink);white-space:nowrap}.clock.late{color:var(--red)}
+.prog{height:4px;background:var(--rl);border-radius:4px;margin:10px 0 22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qn{font-size:18px;margin:0 0 14px;font-weight:500}
+.seq{font-size:22px;margin:4px 0 18px;font-weight:500;overflow-wrap:anywhere}.seq.big{font-size:24px;letter-spacing:.1em}
+.pr{margin:0 0 16px;padding:12px 16px 12px 34px;background:var(--bg);border-radius:10px}
+.scroll{overflow-x:auto}
+table.dt{border-collapse:collapse;margin:0 0 16px;font-size:15px}.dt th,.dt td{border:1px solid var(--line);padding:6px 10px;text-align:right;white-space:nowrap}.dt th{background:var(--bg);font-weight:500}
+.cmp td{text-align:left;font-size:17px;letter-spacing:.05em}.cmp td:first-child{text-align:center}
+.opts{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}.opts.grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opt{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);cursor:pointer;background:var(--paper);color:var(--ink)}
+.opts.grid .opt{flex-direction:column;padding:10px 6px}
+button.opt:hover{border-color:var(--red)}.opt:focus-visible,.btn:focus-visible,.omr button:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.bub{width:34px;height:34px;flex:none;border:2px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-weight:700;font-size:15px;transition:background .15s}
+.opt.sel .bub{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.opt.right{border-color:var(--ok);background:var(--okl)}.opt.right .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red);background:var(--nol)}.opt.wrong .bub{background:var(--red);border-color:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.ot{overflow-wrap:anywhere}
+.shp{width:100%;max-width:92px;height:auto;display:block}.sbg{fill:none;stroke:var(--line);stroke-width:2}.sf{fill:var(--ink)}.shpq .shp{max-width:120px;margin:0 0 14px}
+.iso{width:100%;max-width:340px;height:auto;display:block;margin:0 0 14px}.iso polygon{stroke:var(--ink);stroke-width:1;stroke-linejoin:round}.ct{fill:light-dark(#ffffff,#454b59)}.cr{fill:light-dark(#efc4c6,#7d3a40)}.cl{fill:light-dark(#d45a60,#a8434b)}
+.net{width:100%;height:auto;display:block;margin:0 0 16px}.nc{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}.nq{fill:var(--rl);stroke:var(--red);stroke-width:2.5}.net text{font:700 20px 'IBM Plex Sans KR',sans-serif;fill:var(--ink)}
+.exp{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--okl)}.exp.no{background:var(--nol)}.exp h3{margin:0 0 4px;font-size:16px}.tm{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:flex-end}.nav .sp{margin-right:auto}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--paper)}.btn[disabled]{opacity:.35;cursor:default}.btn.warn{border-color:var(--red);color:var(--red)}
+.omr{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding-top:14px;border-top:2px solid var(--red)}
+.omr button{all:unset;cursor:pointer;width:36px;height:36px;border:1.5px solid var(--red);border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--red)}
+.omr .done{background:var(--red);color:#fff}.omr .cur{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.lab{margin:0;color:var(--mute)}.score{font-size:clamp(46px,9vw,72px);font-weight:700;line-height:1;margin:4px 0 6px}.score small{font-size:.4em;color:var(--mute)}
+h2{font-size:20px;margin:26px 0 10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin:8px 0}.row .num{text-align:right}
+.meter{height:12px;background:var(--rl);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--red)}
+.rev{list-style:none;padding:0;margin:0}.rev>li{border-top:1px solid var(--line);padding:12px 0}
+.mk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font-weight:700;margin-right:8px;font-size:14px}.mk.o{background:var(--ok);color:#fff}.mk.x{background:var(--red);color:#fff}.mk.s{background:var(--mute);color:var(--paper)}
+details summary{cursor:pointer;color:var(--ok);margin-top:6px;padding:6px 0}details[open] summary{margin-bottom:8px}
+.empty{color:var(--mute);padding:20px 0}
+.foot{color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:600px){.opts.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.seq{font-size:19px}.seq.big{font-size:20px}.nav .btn{flex:1 1 auto}.clock{margin-left:0;width:100%}.row{grid-template-columns:6.5em minmax(0,1fr) 3em}.qn{font-size:17px}}
+@media (prefers-reduced-motion:reduce){.prog i,.bub{transition:none}}
+</style></head><body>
+<header class="band top"><div class="wrap">
+ <h1>GSAT 5급 예상문제</h1>
+ <p>삼성바이오로직스 5급 공정지원직 대비 · 수리·추리·지각 7개 유형 · 풀 때마다 새 문제가 만들어집니다</p>
+ <form id="set" class="set">
+  <fieldset><legend>영역</legend><div class="seg" id="area"></div></fieldset>
+  <fieldset><legend>문제 수</legend><div class="seg" id="cnt"></div></fieldset>
+  <fieldset><legend>방식</legend><div class="seg" id="mode"></div></fieldset>
+  <button type="submit" class="hb">새 문제지</button>
+  <button type="button" id="notesBtn" class="hb gh">오답노트<b id="wn">0</b></button>
+ </form>
+</div></header>
+<main class="band"><section id="sheet" class="sheet" aria-live="polite"></section></main>
+<footer class="band foot"><p>실제 기출이 아닌 예상 유형 문제입니다. 문항 수와 시간은 공식 비공개라 목표 시간은 참고용입니다.<br>연습: 바로 채점·해설 · 실전: 제한 시간 안에 풀고 한꺼번에 채점 · 키보드 1~5로 마킹, Enter로 다음 · 오답노트는 이 브라우저에만 저장됩니다.</p></footer>
+<script>
+{
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkR(seed){const r=rng(seed);return{f:r,int:(a,b)=>a+Math.floor(r()*(b-a+1)),pick:a=>a[Math.floor(r()*a.length)],shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}}}
+const fmt=n=>Number.isInteger(n)?n.toLocaleString('ko-KR'):String(+n.toFixed(2));
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function opts(R,ans,wr){const s=[];for(const w of wr){if(w!==ans&&!s.includes(w))s.push(w)}const c=R.shuffle([ans,...s.slice(0,4)]);return{c,a:c.indexOf(ans)}}
+function nums(R,ans,extra,step,unit=''){const w=[...extra];for(const o of R.shuffle([1,-1,2,-2,3,-3,4]))w.push(ans+o*step);const o=opts(R,fmt(ans)+unit,w.filter(x=>x>0||ans<=0).map(x=>fmt(x)+unit));const v=x=>parseFloat(x.replace(/,/g,''));const c=o.c.slice().sort((p,q)=>v(p)-v(q));return{c,a:c.indexOf(fmt(ans)+unit)}}
+const G={};
+const add=(k,area,type,t,fn)=>{G[k]={area,type,t,fn}};
+
+/* ---------- 수리: 사칙연산 ---------- */
+add('m25','수리','사칙연산',20,R=>{const a=R.int(13,88),x=a*25;return{q:`${a} × 25 = ?`,...nums(R,x,[x+25,x-25,x+100],50),e:`×25는 ×100 ÷ 4와 같습니다. ${a} × 100 = ${fmt(a*100)}, ÷ 4 = <b>${fmt(x)}</b>.`}});
+add('m11','수리','사칙연산',20,R=>{const a=R.int(12,98),t=Math.floor(a/10),o=a%10,x=a*11,s=t+o;return{q:`${a} × 11 = ?`,...nums(R,x,[x+10,x-10,x+100],11),e:s<10?`양 끝 숫자(${t}, ${o}) 사이에 두 수의 합 ${s}를 넣습니다 → <b>${fmt(x)}</b>.`:`가운데 합(${s})이 10 이상이면 1을 앞자리로 올립니다: ${t+1} / ${s-10} / ${o} → <b>${fmt(x)}</b>.`}});
+add('sq','수리','사칙연산',20,R=>{const m=R.pick([20,30,40,50,60,70,80,90]),d=R.int(1,4),x=m*m-d*d;return{q:`${m+d} × ${m-d} = ?`,...nums(R,x,[m*m,m*m+d*d,x-10],10),e:`두 수의 가운데는 ${m}입니다. (${m}+${d})(${m}−${d}) = ${m}² − ${d}² = ${fmt(m*m)} − ${d*d} = <b>${fmt(x)}</b>.`}});
+add('n100','수리','사칙연산',20,R=>{const p=R.int(2,9),q=R.int(2,9),x=(100-p)*(100-q);return{q:`${100-p} × ${100-q} = ?`,...nums(R,x,[(100-p-q)*100,x+100,x-100],10),e:`100에서 각각 ${p}, ${q}만큼 모자랍니다. 앞자리: ${100-p} − ${q} = ${100-p-q}, 뒷자리: ${p} × ${q} = ${String(p*q).padStart(2,'0')} → <b>${fmt(x)}</b>.`}});
+add('div','수리','사칙연산',25,R=>{const [d,m]=R.pick([[0.25,4],[0.5,2],[0.125,8],[0.2,5],[1.25,0.8]]);const a=d===1.25?5*R.int(3,20):R.int(6,48),am=Math.round(a*m),b=R.int(2,Math.min(40,am-2)),x=am-b;return{q:`${a} ÷ ${d} − ${b} = ?`,...nums(R,x,[x+2*b,am],m>=2?m:4),e:`÷ ${d}는 × ${m}과 같습니다. ${a} × ${m} = ${fmt(am)}, − ${b} = <b>${fmt(x)}</b>.`}});
+add('blank','수리','사칙연산',25,R=>{const m=R.int(2,12),x=4*m;return{q:`1.25 × □ = 0.5 × ${10*m}일 때 □에 알맞은 수는?`,...nums(R,x,[5*m,8*m],4),e:`오른쪽은 ${5*m}입니다. □ = ${5*m} ÷ 1.25이고, ÷ 1.25는 × 0.8과 같으므로 ${5*m} × 0.8 = <b>${x}</b>.`}});
+add('frac','수리','사칙연산',30,R=>{let f;for(let t=0;t<300;t++){f=[0,1,2].map(()=>{const d=R.int(7,19),n=R.int(Math.ceil(d*.55),Math.floor(d*.9));return[n,d,n/d]});const v=f.map(z=>z[2]).sort((a,b)=>a-b);if(v[1]-v[0]>=.004&&v[2]-v[1]>=.004)break}
+ const L=['A','B','C'],ord=[0,1,2].sort((i,j)=>f[j][2]-f[i][2]).map(i=>L[i]).join(' > ');
+ const o=opts(R,ord,R.shuffle(['A > B > C','A > C > B','B > A > C','B > C > A','C > A > B','C > B > A']));
+ return{q:`세 수의 크기를 바르게 비교한 것은?<br>${f.map((z,i)=>`${L[i]} = ${z[0]}/${z[1]}`).join(',&nbsp;&nbsp;')}`,...o,e:`소수로 바꾸면 ${f.map((z,i)=>`${L[i]} ≈ ${z[2].toFixed(3)}`).join(', ')} → <b>${ord}</b>. 두 분수만 비교할 때는 교차곱(a/b와 c/d → a×d와 b×c)이 가장 빠릅니다.`}});
+
+/* ---------- 수리: 응용계산 ---------- */
+add('rate','수리','응용계산',50,R=>{const p=100*R.int(12,48),r=R.pick([5,10,20,25,50]),n=p*(100+r)/100,trap=Math.round(n*(100-r)/100);return{q:`올해 생산량은 ${fmt(n)}개로, 작년보다 ${r}% 늘었다. 작년 생산량은?`,...nums(R,p,[trap,p-100,p+100],50,'개'),e:`작년 × ${1+r/100} = ${fmt(n)}이므로 작년 = ${fmt(n)} ÷ ${1+r/100} = <b>${fmt(p)}개</b>. 올해의 ${r}%를 빼서 ${fmt(trap)}개라고 하면 틀립니다.`}});
+add('conc','수리','응용계산',60,R=>{let a,b,x,y;for(let t=0;t<800;t++){a=R.pick([4,5,6,8,10,12,15,20]);b=R.pick([4,5,6,8,10,12,15,20]);x=50*R.int(2,8);y=50*R.int(2,8);if(a!==b&&(a*x+b*y)%(x+y)===0)break}
+ const c=(a*x+b*y)/(x+y),sa=a*x/100,sb=b*y/100;
+ return{q:`${a}% 소금물 ${x}g과 ${b}% 소금물 ${y}g을 섞으면 몇 %가 되는가?`,...nums(R,c,[(a+b)/2],1,'%'),e:`소금의 양으로 식을 세웁니다. ${fmt(sa)}g + ${fmt(sb)}g = ${fmt(sa+sb)}g, 전체 ${x+y}g → ${fmt(sa+sb)} ÷ ${x+y} × 100 = <b>${fmt(c)}%</b>.`}});
+add('water','수리','응용계산',50,R=>{let c,m,w,n;for(let t=0;t<800;t++){c=R.pick([6,8,10,12,15,20,24,25,30]);m=50*R.int(2,10);w=50*R.int(1,6);n=c*m/(m+w);if(Number.isInteger(n))break}const s=c*m/100;
+ return{q:`${c}% 소금물 ${m}g에 물 ${w}g을 더 넣으면 농도는 몇 %가 되는가?`,...nums(R,n,[c-1],1,'%'),e:`물을 넣어도 소금은 그대로 ${fmt(s)}g입니다. ${fmt(s)} ÷ ${m+w} × 100 = <b>${fmt(n)}%</b>.`}});
+add('work','수리','응용계산',50,R=>{const [a,b,t]=R.pick([[10,15,6],[12,6,4],[6,3,2],[20,30,12],[12,24,8],[15,10,6],[18,9,6],[12,4,3],[30,20,12],[24,8,6],[20,5,4],[36,12,9]]),L=a*b/gcd(a,b);
+ return{q:`A는 혼자 ${a}일, B는 혼자 ${b}일 걸리는 일이 있다. 두 사람이 함께 하면 며칠 걸리는가?`,...nums(R,t,[Math.round((a+b)/2)],1,'일'),e:`전체 일을 ${a}와 ${b}의 최소공배수 ${L}로 둡니다. 하루에 A는 ${L/a}, B는 ${L/b}, 함께 ${L/a+L/b}. ${L} ÷ ${L/a+L/b} = <b>${t}일</b>.`}});
+add('trip','수리','응용계산',60,R=>{const [v1,v2]=R.pick([[3,6],[4,6],[4,12],[5,20],[6,12],[3,12],[4,5]]),d=R.int(1,6),mi=60*d/v1+60*d/v2,ts=((Math.floor(mi/60)?`${Math.floor(mi/60)}시간 `:'')+(mi%60?`${mi%60}분`:'')).trim();
+ return{q:`집에서 공장까지 갈 때는 시속 ${v1}km, 올 때는 시속 ${v2}km로 걸었더니 왕복 ${ts}이 걸렸다. 편도 거리는?`,...nums(R,d,[d*2],1,'km'),e:`분 단위로 맞춥니다. 거리를 x라 하면 60x/${v1} + 60x/${v2} = ${mi}(분) → ${60/v1+60/v2}x = ${mi} → <b>x = ${d}km</b>.`}});
+add('price','수리','응용계산',60,R=>{let c,m,dc,p;for(let t=0;t<300;t++){c=1000*R.int(4,30);m=R.pick([20,25,30,40,50]);dc=R.pick([10,20,30]);p=c*(100+m)*(100-dc)/10000-c;if(p>0)break}const g=c*(100+m)/100;
+ return{q:`원가 ${fmt(c)}원인 제품에 ${m}%의 이익을 붙여 정가를 정하고, 정가에서 ${dc}%를 할인해 팔았다. 이익은 얼마인가?`,...nums(R,p,[c*m/100,c*(m-dc)/100],100,'원'),e:`정가 = ${fmt(c)} × ${1+m/100} = ${fmt(g)}원, 판매가 = ${fmt(g)} × ${(100-dc)/100} = ${fmt(g*(100-dc)/100)}원. 이익 = 판매가 − 원가 = <b>${fmt(p)}원</b>. 할인은 원가가 아니라 정가에서 뺍니다.`}});
+add('comb','수리','응용계산',40,R=>{const n=R.int(5,9),k=R.int(0,2),P=n*(n-1),C2=P/2,C3=n*(n-1)*(n-2)/6,v=[P,C2,C3][k];
+ const q=[`${n}명 중 조장 1명과 부조장 1명을 뽑는 방법의 수는?`,`${n}명 중 대표 2명을 뽑는 방법의 수는?`,`${n}명 중 청소 당번 3명을 뽑는 방법의 수는?`][k];
+ const e=[`역할이 다르면 순서가 있습니다: ${n} × ${n-1} = <b>${P}가지</b>.`,`역할이 같으면 순서가 없습니다: ${n} × ${n-1} ÷ 2 = <b>${C2}가지</b>.`,`순서 없이 3명: ${n} × ${n-1} × ${n-2} ÷ (3 × 2 × 1) = <b>${C3}가지</b>.`][k];
+ return{q,...nums(R,v,[P,C2,C3,n*(n-1)*(n-2),n*n],2,'가지'),e:e+' 뽑힌 두 사람을 맞바꿔도 같은 경우라면 조합입니다.'}});
+add('prob','수리','응용계산',50,R=>{const p=R.pick([10,20,30]),k=R.pick([2,3]),no=((100-p)/100)**k,v=+(100*(1-no)).toFixed(1),u=x=>fmt(+x.toFixed(1))+'%';
+ const o=opts(R,u(v),[u(p*k),u(100*no),u(p**k/100**(k-1)),u(v+5),u(v-5),u(v+10)]);const vv=x=>parseFloat(x);const c=o.c.slice().sort((a,b)=>vv(a)-vv(b));
+ return{q:`불량률이 ${p}%인 공정에서 제품 ${k}개를 검사할 때, 적어도 1개가 불량일 확률은?`,c,a:c.indexOf(u(v)),e:`"적어도 1개" = 1 − (모두 정상). 모두 정상일 확률 = ${(100-p)/100}${k===2?'²':'³'} = ${+no.toFixed(3)} → 1 − ${+no.toFixed(3)} = <b>${u(v)}</b>.`}});
+add('age','수리','응용계산',50,R=>{const [k,m,n]=R.pick([[3,2,12],[4,3,6],[4,2,20],[5,3,8],[3,2,10]]),x=n*(m-1)/(k-m),f=k*x;
+ return{q:`현재 아버지의 나이는 아들의 ${k}배이고, ${n}년 뒤에는 ${m}배가 된다. 현재 아버지의 나이는?`,...nums(R,f,[x,f+n,f-n],2,'세'),e:`아들을 x세라 하면 ${k}x + ${n} = ${m}(x + ${n}) → x = ${x}. 아버지는 <b>${f}세</b>. 검산: ${n}년 뒤 ${f+n}세와 ${x+n}세 → ${m}배.`}});
+add('clock','수리','응용계산',50,R=>{const h=R.int(1,11),mm=R.pick([10,15,20,30,40,45,50]),raw=Math.abs(30*h+.5*mm-6*mm);const a=raw>180?360-raw:raw;let w=Math.abs(30*h-6*mm);if(w>180)w=360-w;
+ return{q:`${h}시 ${mm}분일 때 시침과 분침이 이루는 작은 쪽의 각도는?`,...nums(R,a,[w],5,'°'),e:`시침은 ${30*h}° + ${mm} × 0.5° = ${fmt(30*h+.5*mm)}°, 분침은 ${mm} × 6° = ${6*mm}°. 차이는 ${fmt(raw)}°${raw>180?`이고 180°를 넘으므로 360°에서 빼면`:''} → <b>${fmt(a)}°</b>.`}});
+
+/* ---------- 수리: 자료해석 ---------- */
+add('growth','수리','자료해석',60,R=>{let v,rt,best=-1;for(let t=0;t<300;t++){const rs=R.shuffle([3,5,6,8,10,12,15,18,20,25]).slice(0,5);v=[R.int(300,600)];rs.forEach(r=>v.push(Math.round(v[v.length-1]*(1+r/100))));rt=v.slice(1).map((x,i)=>(x-v[i])/v[i]*100);const s=[...rt].sort((a,b)=>b-a);if(s[0]-s[1]>=1.5){best=rt.indexOf(s[0]);break}}
+ if(best<0)best=rt.indexOf(Math.max(...rt));
+ const yrs=[2021,2022,2023,2024,2025,2026],c=yrs.slice(1).map(y=>y+'년');
+ const fig=`<table class="dt"><tr><th>연도</th>${yrs.map(y=>`<th>${y}</th>`).join('')}</tr><tr><th>생산량(배치)</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+ return{q:'어느 공장의 연도별 배치 생산량이다. 전년 대비 증가율이 가장 큰 해는?',fig,c,a:best,e:`증가율 = 증가량 ÷ 전년 × 100. ${c.map((y,i)=>`${y} ${rt[i].toFixed(1)}%`).join(', ')} → <b>${c[best]}</b>. 전년의 10%를 기준선으로 두고 증가량과 비교하면 대부분 계산 없이 걸러집니다.`}});
+add('share','수리','자료해석',40,R=>{let T,p;for(let t=0;t<300;t++){T=R.pick([200,250,400,500,800,1250,1600,2000,2500]);p=R.int(8,45);if(T*p%100===0)break}const v=T*p/100,who=R.pick(['공정지원','품질관리','설비관리','물류']);
+ return{q:`전체 직원 ${fmt(T)}명 중 ${who} 인원이 ${fmt(v)}명이다. ${who} 인원의 비중은?`,...nums(R,p,[],2,'%'),e:`비중 = 부분 ÷ 전체 × 100 = ${fmt(v)} ÷ ${fmt(T)} × 100 = <b>${p}%</b>. 전체의 10%(${fmt(T/10)}명)를 먼저 구해 두면 범위를 빠르게 좁힐 수 있습니다.`}});
+add('pp','수리','자료해석',30,R=>{const [a,r]=R.pick([[20,25],[40,25],[20,50],[40,50],[50,20],[30,20],[10,50],[20,20]]),b=a*(100+r)/100,d=b-a;
+ const o=opts(R,`${fmt(d)}%p`,[`${r}%p`,`${fmt(b)}%p`,`${fmt(d+5)}%p`,`${fmt(d*2)}%p`,`${fmt(d+1)}%p`,`${fmt(d+3)}%p`]);const vv=x=>parseFloat(x);const c=o.c.slice().sort((x,y)=>vv(x)-vv(y));
+ return{q:`불량률이 ${a}%에서 ${b}%로 올랐다. 몇 %p 상승했는가?`,c,a:c.indexOf(`${fmt(d)}%p`),e:`%p는 비율끼리의 차이입니다. ${b} − ${a} = <b>${fmt(d)}%p</b>. 증가율로 보면 ${fmt(d)} ÷ ${a} × 100 = ${r}% 증가이니, 두 숫자를 섞어 놓은 선지에 주의하세요.`}});
+
+/* ---------- 추리: 수·문자추리 ---------- */
+const seqQ=(R,t,x,st,rule,extra=[])=>({q:'규칙에 맞게 빈칸에 들어갈 수는?',fig:`<p class="seq">${t.join(', ')}, ( )</p>`,...nums(R,x,extra,st),e:rule+` → <b>${fmt(x)}</b>.`});
+add('sA','추리','수·문자추리',25,R=>{let a=R.int(2,30);const d=R.pick([3,4,5,6,7,8,9,-3,-4,-6,-7]);if(d<0)a+=60;const t=[...Array(6)].map((_,i)=>a+i*d);return seqQ(R,t,a+6*d,Math.abs(d)>4?2:1,`앞 수에 ${d>0?'+':'−'}${Math.abs(d)}씩 하는 등차수열`,[a+7*d,a+5*d])});
+add('sD','추리','수·문자추리',30,R=>{const a=R.int(1,15),d0=R.int(1,4),dd=R.int(1,3),t=[a];for(let i=0;i<5;i++)t.push(t[i]+d0+i*dd);const nd=d0+5*dd;return seqQ(R,t,t[5]+nd,1,`차이가 ${[0,1,2,3,4].map(i=>d0+i*dd).join(', ')}로 ${dd}씩 커지는 계차수열이므로 다음 차이는 ${nd}`,[t[5]+nd-dd,t[5]+nd+dd])});
+add('sG','추리','수·문자추리',25,R=>{const r=R.pick([2,3]),a=R.int(1,4),n=r===2?6:5,t=[...Array(n)].map((_,i)=>a*r**i),x=a*r**n;return seqQ(R,t,x,a*r,`앞 수에 ×${r}을 하는 등비수열`,[x+t[n-1],t[n-1]*(r+1)])});
+add('sX','추리','수·문자추리',35,R=>{const s=R.int(2,5),k=R.pick([2,3]),c=R.int(1,4),neg=R.f()<.5&&s*k-c>=3,t=[s];for(let i=0;i<6;i++){const p=t[i];t.push(i%2===0?p*k:(neg?p-c:p+c))}const sg=neg?'−':'+';
+ return seqQ(R,t.slice(0,6),t[6],1,`×${k}과 ${sg}${c}가 번갈아 나옵니다. 다음은 ${sg}${c} 차례: ${t[5]} ${sg} ${c}`,[t[5]*k,t[5]+(neg?c:-c)])});
+add('sO','추리','수·문자추리',35,R=>{const a=R.int(1,9),d=R.int(2,5),b=R.int(20,40),e=R.int(2,5),t=[];for(let i=0;i<7;i++)t.push(i%2===0?a+(i/2)*d:b-((i-1)/2)*e);const x=b-3*e;
+ return seqQ(R,t,x,1,`홀수 번째(${a}, ${a+d}, …)는 +${d}, 짝수 번째(${b}, ${b-e}, …)는 −${e}입니다. 빈칸은 8번째, 짝수 번째 차례`,[a+4*d,x+e])});
+add('sF','추리','수·문자추리',30,R=>{const t=[R.int(1,5),R.int(1,6)];while(t.length<6)t.push(t[t.length-1]+t[t.length-2]);const x=t[4]+t[5];return seqQ(R,t,x,1,`앞의 두 수를 더하면 다음 수입니다(${t[3]} + ${t[4]} = ${t[5]}). ${t[4]} + ${t[5]}`,[t[5]*2,x+t[3]])});
+add('sGr','추리','수·문자추리',35,R=>{const ops=[['두 수의 곱',(x,y)=>x*y],['두 수의 합 × 2',(x,y)=>2*(x+y)],['첫 수의 제곱 + 둘째 수',(x,y)=>x*x+y]];let k,g;
+ for(let t=0;t<100;t++){k=R.int(0,2);g=[0,1,2].map(()=>[R.int(2,9),R.int(2,9)]);const f=ops[k][1];if(ops.every((o,i)=>i===k||!(o[1](...g[0])===f(...g[0])&&o[1](...g[1])===f(...g[1]))))break}
+ const [nm,f]=ops[k],x=f(...g[2]);
+ return{q:'규칙에 맞게 빈칸에 들어갈 수는?',fig:`<p class="seq">${g.map((p,i)=>`(${p[0]}, ${p[1]}, ${i<2?f(...p):'□'})`).join('&nbsp;&nbsp; ')}</p>`,...nums(R,x,ops.map(o=>o[1](...g[2])),1),e:`각 묶음의 세 번째 수 = ${nm}. (${g[2][0]}, ${g[2][1]}) → <b>${x}</b>.`}});
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',KO='ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+function lseq(R,abc){const N=abc.length,n=abc===AB?6:5,kind=R.pick(['a','d']);let ix,nx;
+ if(kind==='a'){const md=Math.floor((N-1)/(n-1)),d=R.int(2,Math.min(md,5)),s=R.int(1,N-(n-1)*d);ix=[...Array(n)].map((_,i)=>s+i*d);nx=ix[n-1]+d}
+ else{const tot=(n-1)*n/2,s=R.int(1,N-tot);ix=[s];for(let i=1;i<n;i++)ix.push(ix[i-1]+i);nx=ix[n-1]+n}
+ const L=m=>abc[((m-1)%N+N)%N],x=L(nx);
+ return{q:'규칙에 맞게 빈칸에 들어갈 문자는?',fig:`<p class="seq">${ix.map(L).join(', ')}, ( )</p>`,...opts(R,x,[L(nx+1),L(nx-1),L(nx+2),L(nx-2),L(nx+3)]),
+ e:`문자를 번호로 바꾸면 ${ix.join(', ')} → ${kind==='a'?`+${ix[1]-ix[0]}씩`:`차이가 1, 2, 3…으로 1씩 커짐`}. 다음 번호는 ${nx}${nx>N?`인데 ${N}을 넘으므로 처음부터 다시 세면 ${(nx-1)%N+1}`:''} → <b>${x}</b>.`}}
+add('sL','추리','수·문자추리',30,R=>lseq(R,AB));
+add('sK','추리','수·문자추리',30,R=>lseq(R,KO));
+
+/* ---------- 추리: 언어추리 ---------- */
+const LQ=[
+ {q:'다음 전제가 모두 참일 때, 반드시 참인 것은?',fig:['실험복을 입은 사람은 장갑을 낀다.','장갑을 낀 사람은 클린룸에 들어갈 수 있다.'],ok:'클린룸에 들어갈 수 없는 사람은 실험복을 입지 않았다.',w:['장갑을 낀 사람은 실험복을 입었다.','실험복을 입지 않은 사람은 클린룸에 들어갈 수 없다.','클린룸에 들어갈 수 있는 사람은 장갑을 꼈다.','장갑을 끼지 않은 사람은 클린룸에 들어갈 수 없다.'],e:'실험복 → 장갑 → 클린룸으로 이어집니다. 전체의 대우인 ~클린룸 → ~실험복이 <b>참</b>입니다. 나머지는 역이나 이라서 알 수 없습니다.'},
+ {q:'결론이 반드시 참이 되도록 빈칸에 들어갈 전제는?',fig:['전제 1: 운동을 하는 사람은 건강하다.','전제 2: ( )','결론: 운동을 하는 사람은 행복하다.'],ok:'행복하지 않은 사람은 건강하지 않다.',w:['행복한 사람은 건강하다.','건강하지 않은 사람은 행복하지 않다.','운동을 하지 않는 사람은 행복하지 않다.','행복한 사람은 운동을 한다.'],e:'운동 → 건강이고 결론은 운동 → 행복이므로 건강 → 행복이 필요합니다. 그 대우인 <b>"행복하지 않은 사람은 건강하지 않다"</b>가 같은 뜻입니다.'},
+ {q:'다음 전제가 모두 참일 때, 반드시 참인 것은?',fig:['모든 연구원은 GMP 교육을 받았다.','어떤 신입사원은 연구원이다.'],ok:'어떤 신입사원은 GMP 교육을 받았다.',w:['모든 신입사원은 GMP 교육을 받았다.','GMP 교육을 받은 사람은 모두 연구원이다.','어떤 신입사원은 GMP 교육을 받지 않았다.','연구원이 아닌 사람은 GMP 교육을 받지 않았다.'],e:'연구원인 신입사원이 적어도 한 명 있고, 연구원은 모두 교육을 받았으므로 <b>그 신입사원도 받았습니다</b>. "어떤 ~는 받지 않았다"는 알 수 없습니다.'},
+ {q:'A~E 5명이 1~5번 자리에 일렬로 앉는다. 4번 자리에 앉는 사람은?',fig:['C는 3번 자리다.','D는 5번 자리다.','A는 B의 바로 왼쪽이다.','E는 B보다 오른쪽이다.'],ok:'E',w:['A','B','C','D'],e:'빈 자리는 1, 2, 4번입니다. A·B는 붙어 있어야 하므로 1·2번이고, 남은 4번이 <b>E</b>입니다(A-B-C-E-D).'},
+ {q:'네 명 중 한 명이 시약병을 깨뜨렸고, 한 명만 거짓말을 한다. 깨뜨린 사람은?',fig:['A: B가 깨뜨렸다.','B: D가 깨뜨렸다.','C: 나는 안 깨뜨렸다.','D: B는 거짓말을 하고 있다.'],ok:'B',w:['A','C','D','알 수 없다'],e:'B와 D의 말이 서로 모순이므로 거짓말쟁이는 둘 중 하나, A와 C는 참입니다. A가 참이므로 <b>B가 깨뜨렸고</b>, 거짓말쟁이도 B입니다.'},
+ {q:'5개 공정의 순서가 다음과 같을 때, 세 번째 공정은?',fig:['D는 마지막 공정이다.','C는 A 바로 다음 공정이다.','A는 B보다 먼저다.','E는 B보다 뒤에 있다.'],ok:'B',w:['A','C','D','E'],e:'D가 5번째. A 바로 뒤에 C가 붙고 A → B → E 순서가 지켜져야 하므로 A-C-B-E-D만 가능합니다. 세 번째는 <b>B</b>.'},
+ {q:'다음 전제가 모두 참일 때, 반드시 참인 것은?',fig:['야간 근무를 하는 사람은 커피를 마신다.','커피를 마시지 않는 사람은 일찍 잔다.'],ok:'일찍 자지 않는 사람은 커피를 마신다.',w:['커피를 마시는 사람은 야간 근무를 한다.','일찍 자는 사람은 커피를 마시지 않는다.','야간 근무를 하지 않는 사람은 커피를 마시지 않는다.','야간 근무를 하는 사람은 일찍 잔다.'],e:'두 번째 전제의 대우가 <b>"일찍 자지 않는 사람은 커피를 마신다"</b>입니다. 나머지는 역·이이거나 서로 연결되지 않아 알 수 없습니다.'},
+ {q:'다음 전제가 모두 참일 때, 반드시 참인 것은?',fig:['품질팀 직원은 모두 영어를 한다.','영어를 하는 사람은 해외 출장을 간다.','김 사원은 해외 출장을 가지 않는다.'],ok:'김 사원은 품질팀 직원이 아니다.',w:['김 사원은 영어를 한다.','김 사원은 품질팀 직원이다.','해외 출장을 가는 사람은 품질팀 직원이다.','영어를 하지 않는 사람은 해외 출장을 가지 않는다.'],e:'품질팀 → 영어 → 출장. 김 사원은 ~출장이므로 대우를 따라 ~영어, ~품질팀 → <b>품질팀 직원이 아닙니다</b>.'}
+];
+LQ.forEach((z,i)=>add('L'+i,'추리','언어추리',50,R=>({q:z.q,fig:`<ul class="pr">${z.fig.map(s=>`<li>${s}</li>`).join('')}</ul>`,...opts(R,z.ok,z.w),e:z.e})));
+
+/* ---------- 지각: 사무지각 ---------- */
+const POOL='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789',SIM={'0':'O','O':'0','1':'I','I':'1','8':'B','B':'8','5':'S','S':'5','6':'G','G':'6','2':'Z','Z':'2'};
+const WORDS=['삼성바이오로직스','송도바이오캠퍼스','배양공정지원팀','완제의약품생산','품질관리시험실','생물반응기세척','원부자재입고검사','정제공정운영'];
+const KSIM={'리':'라','공':'곰','정':'점','제':'재','오':'요','바':'비','반':'번','사':'시','팀':'틈','관':'괸','품':'풍','배':'베','양':'앙','지':'치','원':'윈','세':'새','검':'겸','생':'샘','산':'삼','입':'잎','고':'구','시':'사','의':'외','약':'악'};
+function code(R){const f=R.pick(['4-4','3-4-2','num']),ch=()=>R.pick([...POOL]);if(f==='num')return fmt(R.int(1000000,9999999));return f.split('-').map(n=>[...Array(+n)].map(ch).join('')).join('-')}
+function mutate(R,s){const a=[...s],ok=c=>/[0-9A-Z가-힣]/.test(c);for(let t=0;t<80;t++){const i=R.int(0,a.length-1),c=a[i];if(R.f()<.5&&(SIM[c]||KSIM[c])){a[i]=SIM[c]||KSIM[c];return a.join('')}const j=i+1;if(j<a.length&&a[j]!==c&&ok(a[j])&&ok(c)){[a[i],a[j]]=[a[j],a[i]];return a.join('')}}a[0]=a[0]==='A'?'B':'A';return a.join('')}
+add('cmp','지각','사무지각',15,R=>{const n=R.int(0,4),idx=R.shuffle([0,1,2,3]).slice(0,n).sort();const rows=[0,1,2,3].map(i=>{const s=R.f()<.3?R.pick(WORDS):code(R);return[s,idx.includes(i)?mutate(R,s):s]});
+ const fig=`<table class="dt cmp"><tr><th>번호</th><th>왼쪽</th><th>오른쪽</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+ return{q:'좌우가 서로 다른 것은 모두 몇 개인가?',fig,c:['0개','1개','2개','3개','4개'],a:n,e:n?`다른 것은 ${idx.map(i=>`${i+1}번(${rows[i][0]} → ${rows[i][1]})`).join(', ')}으로 <b>${n}개</b>입니다. 자리 바뀜과 비슷한 글자(0/O, 1/I, 8/B, 정/점) 바꿔치기를 노립니다.`:'네 쌍 모두 같아 <b>0개</b>입니다. "다른 것이 없다"도 정답이 될 수 있으니 끝까지 확인하세요.'}});
+add('cnt','지각','사무지각',15,R=>{const set=R.pick([['♣','♠','♥','♦'],['○','●','◎','◇'],['△','▲','▽','▼'],['☆','★','◇','◆']]),s=[...Array(16)].map(()=>R.pick(set)),tg=R.pick(set),x=s.filter(c=>c===tg).length,lo=Math.max(0,x-2),grp=[0,4,8,12].map(i=>s.slice(i,i+4));
+ return{q:`다음 문자열에서 ${tg}는 몇 개인가?`,fig:`<p class="seq big">${s.join('')}</p>`,c:[0,1,2,3,4].map(i=>lo+i+'개'),a:x-lo,e:`네 개씩 끊어 세면 ${grp.map(g=>`${g.join('')}(${g.filter(c=>c===tg).length})`).join(' + ')} = <b>${x}개</b>.`}});
+add('miss','지각','사무지각',15,R=>{const pool=R.f()<.5?[...AB]:[...'가나다라마바사아자차카타파하거너더러머버서어저처'],sh=R.shuffle(pool),inn=sh.slice(0,12),out=sh[12];
+ return{q:'제시된 문자열에 없는 것은?',fig:`<p class="seq big">${inn.join(' ')}</p>`,...opts(R,out,R.shuffle(inn).slice(0,4)),e:`<b>${out}</b>는 제시된 문자열에 없습니다. 보기를 하나씩 문자열에서 찾고, 찾은 것은 바로 지워 나가세요.`}});
+
+/* ---------- 지각: 공간지각 ---------- */
+function iso(h){const s=30,P=(x,y,z)=>[(x-y)*s*.866,(x+y)*s*.5-z*s],cells=[];for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<h[x][y];z++)cells.push([x,y,z]);
+ cells.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[2]-b[2]);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const p=(a,b,c)=>{const q=P(a,b,c);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);return q.map(v=>v.toFixed(1)).join(',')};let o='';
+ for(const [x,y,z] of cells){o+=`<polygon class="ct" points="${p(x,y,z+1)} ${p(x+1,y,z+1)} ${p(x+1,y+1,z+1)} ${p(x,y+1,z+1)}"/><polygon class="cr" points="${p(x+1,y,z)} ${p(x+1,y+1,z)} ${p(x+1,y+1,z+1)} ${p(x+1,y,z+1)}"/><polygon class="cl" points="${p(x,y+1,z)} ${p(x+1,y+1,z)} ${p(x+1,y+1,z+1)} ${p(x,y+1,z+1)}"/>`}
+ const W=x1-x0+8,H=y1-y0+8;return`<svg viewBox="${(x0-4).toFixed(1)} ${(y0-4).toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}" class="iso" style="max-width:${Math.round(W*1.3)}px" role="img" aria-label="쌓인 블록 그림">${o}</svg>`}
+add('blk','지각','공간지각',35,R=>{let h,S;do{h=[[0,0,0],[0,0,0],[0,0,0]];for(let x=0;x<3;x++)for(let y=0;y<3;y++){if(!x&&!y){h[0][0]=R.int(2,3);continue}const m=Math.min(x?h[x-1][y]:3,y?h[x][y-1]:3);h[x][y]=R.int(Math.max(0,m-2),m)}S=h.flat().reduce((a,b)=>a+b,0)}while(S<6);
+ const more=R.f()<.4,x=more?27-S:S;
+ return{q:more?'보이지 않는 아래 칸은 모두 채워져 있다. 블록을 더 쌓아 가로·세로·높이가 모두 3개인 정육면체를 만들려면 몇 개가 더 필요한가?':'보이지 않는 아래 칸은 모두 채워져 있다. 블록은 모두 몇 개인가?',fig:iso(h),...nums(R,x,[more?S:27-S],1,'개'),
+ e:`위에서 내려다본 칸마다 높이를 적어 더합니다: ${h.flat().filter(v=>v).join(' + ')} = ${more?`${S}개 → 27 − ${S} = <b>${x}개</b>`:`<b>${S}개</b>`}.`}});
+const FP='M30 15 H75 V30 H45 V45 H65 V60 H45 V85 H30 Z';
+const shp=(k,f)=>`<svg viewBox="-5 -5 110 110" class="shp" aria-hidden="true"><rect x="-4" y="-4" width="108" height="108" rx="6" class="sbg"/><path d="${FP}" transform="rotate(${90*k} 50 50)${f?' translate(100 0) scale(-1 1)':''}" class="sf"/></svg>`;
+const OPS=[['시계 방향으로 90° 회전',s=>[(s[0]+1)%4,s[1]]],['180° 회전',s=>[(s[0]+2)%4,s[1]]],['시계 반대 방향으로 90° 회전',s=>[(s[0]+3)%4,s[1]]],['좌우 반전',s=>[(4-s[0])%4,1-s[1]]],['상하 반전',s=>[((4-s[0])%4+2)%4,1-s[1]]]];
+add('rot','지각','공간지각',30,R=>{const ops=[R.pick(OPS)];if(R.f()<.5){let o;do{o=R.pick(OPS)}while(o===ops[0]);ops.push(o)}let st=[0,0];for(const o of ops)st=o[1](st);
+ const all=[];for(let k=0;k<4;k++)for(let f=0;f<2;f++)all.push([k,f]);const key=s=>s.join(),ch=R.shuffle([st,...R.shuffle(all.filter(s=>key(s)!==key(st))).slice(0,4)]);
+ return{q:`제시된 도형을 ${ops.map(o=>o[0]).join('한 뒤 ')}하면 어떤 모양이 되는가?`,fig:`<div class="shpq">${shp(0,0)}</div>`,c:ch.map(s=>shp(...s)),a:ch.findIndex(s=>key(s)===key(st)),
+ e:`도형 전체가 아니라 <b>위쪽 긴 가로획</b> 하나만 따라가세요. ${ops.map(o=>o[0]).join(' → ')} 순서로 옮기면 정답은 <b>${'①②③④⑤'[ch.findIndex(s=>key(s)===key(st))]}</b>입니다. 반전은 거울에 비친 모양, 시계 방향 90°는 위쪽이 오른쪽으로 갑니다.`}});
+const NETS=[{c:[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],op:[[1,3],[2,4],[0,5]]},{c:[[0,0],[1,0],[2,0],[2,1],[3,1],[4,1]],op:[[0,2],[3,5],[1,4]]},{c:[[0,0],[0,1],[1,1],[2,1],[3,1],[3,2]],op:[[1,3],[2,4],[0,5]]}];
+add('net','지각','공간지각',35,R=>{const N=R.pick(NETS),num=R.shuffle([1,2,3,4,5,6]),ask=R.int(0,5),pr=N.op.find(p=>p.includes(ask)),opp=pr[0]===ask?pr[1]:pr[0];
+ const mx=Math.max(...N.c.map(c=>c[0]))+1,my=Math.max(...N.c.map(c=>c[1]))+1,S=44;
+ const svg=`<svg viewBox="-3 -3 ${mx*S+6} ${my*S+6}" class="net" style="max-width:${mx*S+6}px" role="img" aria-label="정육면체 전개도">${N.c.map((c,i)=>`<rect x="${c[0]*S}" y="${c[1]*S}" width="${S}" height="${S}" class="${i===ask?'nq':'nc'}"/><text x="${c[0]*S+S/2}" y="${c[1]*S+S/2+7}" text-anchor="middle">${num[i]}</text>`).join('')}</svg>`;
+ const c=num.filter((_,i)=>i!==ask).sort((a,b)=>a-b).map(String),x=String(num[opp]);
+ return{q:`전개도를 접어 정육면체를 만들 때, ${num[ask]}과(와) 마주 보는 면의 숫자는?`,fig:svg,c,a:c.indexOf(x),e:`한 줄로 이어진 세 면은 양 끝이 마주 봅니다(한 칸 건너). 마주 보는 쌍은 ${N.op.map(p=>`${num[p[0]]}–${num[p[1]]}`).join(', ')} → <b>${x}</b>.`}});
+add('fold','지각','공간지각',30,R=>{const f=R.int(1,3),h=R.int(1,3),x=h*2**f;return{q:`종이를 반으로 접는 것을 ${f}번 반복한 뒤, 접힌 선에 닿지 않게 구멍을 ${h}개 뚫었다. 종이를 펼치면 구멍은 몇 개인가?`,...nums(R,x,[h*f*2,h+2**f,x/2,x*2],1,'개'),e:`한 번 접을 때마다 겹이 2배가 됩니다. ${f}번 접으면 ${2**f}겹 → ${h} × ${2**f} = <b>${x}개</b>. 구멍이 접힌 선에 걸리면 두 구멍이 하나로 합쳐지니 그림 문제에서는 위치를 꼭 확인하세요.`}});
+
+const $=s=>document.querySelector(s),sheet=$('#sheet'),CIR='①②③④⑤';
+const st={area:'전체',n:10,mode:'연습'};
+try{const v=JSON.parse(localStorage.getItem('gsat5-set')||'{}');if(['전체','수리','추리','지각'].includes(v.area))st.area=v.area;if([10,20,30].includes(v.n))st.n=v.n;if(['연습','실전'].includes(v.mode))st.mode=v.mode}catch(e){}
+const LS='gsat5-wrong-v1';
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a.filter(x=>x&&typeof x.g==='string'&&G[x.g]&&Number.isFinite(x.s)):[]}catch(e){return[]}};
+const save=a=>{try{localStorage.setItem(LS,JSON.stringify(a.slice(-200)))}catch(e){}};
+const upd=()=>{$('#wn').textContent=load().length};
+const mmss=ms=>{const s=Math.max(0,Math.round(ms/1000));return`${Math.floor(s/60)}분 ${s%60}초`};
+const clk=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function make(it){const g=G[it.g];const o=g.fn(mkR(it.s));return{...o,g:it.g,s:it.s,type:g.type,area:g.area,t:g.t}}
+function build(area,n){const R=mkR(Date.now()%2147483647),ks=Object.keys(G).filter(k=>area==='전체'||G[k].area===area),types=[...new Set(ks.map(k=>G[k].type))];let bag=[];const out=[];
+ for(let i=0;i<n;i++){if(!bag.length)bag=R.shuffle(types);const t=bag.pop();out.push({g:R.pick(ks.filter(k=>G[k].type===t)),s:R.int(1,2e9)})}return out}
+let S=null,V='quiz';
+function start(items,mode,fromNotes=false){const qs=items.map(make);if(mode==='실전'){const o={'수리':0,'추리':1,'지각':2};qs.sort((a,b)=>o[a.area]-o[b.area])}
+ S={qs,mode,i:0,picks:qs.map(()=>null),spent:qs.map(()=>0),t0:Date.now(),qt:Date.now(),limit:qs.reduce((s,q)=>s+q.t,0),done:false,fromNotes};V='quiz';render()}
+function segs(){for(const [id,key,vals,suf] of [['area','area',['전체','수리','추리','지각'],''],['cnt','n',[10,20,30],'문제'],['mode','mode',['연습','실전'],'']]){const el=$('#'+id);el.innerHTML=vals.map(v=>`<button type="button" aria-pressed="${st[key]===v}" data-v="${v}">${v}${suf}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;st[key]=key==='n'?+b.dataset.v:b.dataset.v;try{localStorage.setItem('gsat5-set',JSON.stringify(st))}catch(_){}segs()}}}
+const isSvg=q=>q.c.some(x=>x.startsWith('<svg'));
+const optList=(q,cls)=>`<ol class="opts${isSvg(q)?' grid':''}">${q.c.map((x,j)=>cls(j,x)).join('')}</ol>`;
+function render(){if(V==='notes')return renderNotes();if(!S)return;if(S.done)return renderResult();renderQ()}
+function renderQ(){const q=S.qs[S.i],n=S.qs.length,p=S.picks[S.i],pr=S.mode==='연습',shown=pr&&p!==null,last=S.i===n-1;
+ let h=`<div class="bar"><span>${S.i+1} / ${n}${S.fromNotes?' · 오답 다시 풀기':''}</span><span class="tag">${q.area} · ${q.type}</span><span id="clock" class="clock"></span></div><div class="prog"><i style="width:${((S.i+(shown?1:0))/n*100).toFixed(1)}%"></i></div>
+ <p class="qn"><b>${S.i+1}.</b> ${q.q}</p>${q.fig?`<div class="scroll">${q.fig}</div>`:''}`;
+ h+=optList(q,(j,x)=>{let c='';if(shown){if(j===q.a)c='right';else if(j===p)c='wrong'}else if(p===j)c='sel';return`<li><button type="button" class="opt ${c}" data-j="${j}"${shown?' disabled':''}><span class="bub">${CIR[j]}</span><span class="ot">${x}</span></button></li>`});
+ if(shown){const ok=p===q.a;h+=`<div class="exp${ok?'':' no'}"><h3>${ok?'정답입니다':p===-1?'정답은 '+CIR[q.a]:'오답입니다 · 정답은 '+CIR[q.a]}</h3>${q.e}<p class="tm">풀이 ${Math.round(S.spent[S.i]/1000)}초 · 목표 ${q.t}초</p></div>`}
+ if(pr)h+=`<div class="nav"><button type="button" class="btn sp" id="quit">그만 풀고 채점</button>${shown?`<button type="button" class="btn pri" id="next">${last?'결과 보기':'다음 문제 →'}</button>`:`<button type="button" class="btn" id="skip">모르겠음</button>`}</div>`;
+ else h+=`<div class="nav"><button type="button" class="btn sp" id="prev"${S.i?'':' disabled'}>← 이전</button>${last?'':'<button type="button" class="btn" id="next">다음 →</button>'}<button type="button" class="btn pri" id="sub">제출하고 채점</button></div>
+ <div class="omr" aria-label="답안 표기 현황">${S.picks.map((v,k)=>`<button type="button" class="${v!==null?'done':''}${k===S.i?' cur':''}" data-k="${k}" aria-label="${k+1}번 문제로 이동">${k+1}</button>`).join('')}</div>`;
+ sheet.innerHTML=h;tick()}
+function choose(j){const q=S.qs[S.i];if(S.mode==='연습'){if(S.picks[S.i]!==null)return;S.picks[S.i]=j;S.spent[S.i]=Date.now()-S.qt;render()}
+ else{if(j<0)return;S.picks[S.i]=j;render();const cur=S.i;if(cur<S.qs.length-1)setTimeout(()=>{if(S&&!S.done&&V==='quiz'&&S.i===cur)go(1)},260)}}
+function go(d){const now=Date.now();if(S.mode==='실전')S.spent[S.i]+=now-S.qt;const ni=S.i+d;S.qt=now;if(ni>=S.qs.length){if(S.mode==='연습')finish();return}if(ni<0)return;S.i=ni;render();topView()}
+function jump(k){if(S.mode==='실전')S.spent[S.i]+=Date.now()-S.qt;S.qt=Date.now();S.i=k;render()}
+function topView(){const r=sheet.getBoundingClientRect();if(r.top<0)sheet.scrollIntoView({block:'start'})}
+function finish(){if(!S||S.done)return;if(S.mode==='실전')S.spent[S.i]+=Date.now()-S.qt;S.done=true;S.total=Date.now()-S.t0;
+ const a=load();S.qs.forEach((q,i)=>{const p=S.picks[i];if(p===null)return;const ix=a.findIndex(x=>x.g===q.g&&x.s===q.s);if(p!==q.a&&ix<0)a.push({g:q.g,s:q.s});if(p===q.a&&ix>=0)a.splice(ix,1)});save(a);upd();render();topView()}
+function renderResult(){const qs=S.qs,n=qs.length,ok=qs.filter((q,i)=>S.picks[i]===q.a).length,by={};qs.forEach((q,i)=>{const b=by[q.type]||(by[q.type]={n:0,o:0});b.n++;if(S.picks[i]===q.a)b.o++});
+ const wrong=qs.filter((q,i)=>S.picks[i]!==null&&S.picks[i]!==q.a).length,blank=qs.filter((q,i)=>S.picks[i]===null||S.picks[i]===-1).length;
+ let h=`<p class="lab">${S.mode} 결과${S.fromNotes?' · 오답 다시 풀기':''}</p><p class="score">${ok}<small> / ${n} 정답</small></p><p>정답률 ${Math.round(ok/n*100)}% · 틀림 ${wrong - qs.filter((q,i)=>S.picks[i]===-1).length} · 모름·안 푼 문제 ${blank} · 걸린 시간 ${mmss(S.total)} (목표 ${mmss(S.limit*1000)})</p>
+ <div class="nav"><button type="button" class="btn sp" id="notes">오답노트 보기</button>${ok<n?'<button type="button" class="btn" id="retry">틀린 문제 다시 풀기</button>':''}<button type="button" class="btn pri" id="again">새 문제지</button></div>
+ <h2>유형별 정답률</h2>${Object.entries(by).map(([t,b])=>`<div class="row"><span>${t}</span><span class="meter"><i style="width:${(b.o/b.n*100).toFixed(0)}%"></i></span><span class="num">${b.o}/${b.n}</span></div>`).join('')}
+ <h2>문항별 해설</h2><ol class="rev">${qs.map((q,i)=>{const p=S.picks[i],m=p===q.a?'o':(p===null||p===-1)?'s':'x';return`<li><span class="mk ${m}">${m==='o'?'○':m==='x'?'×':'–'}</span><b>${i+1}번</b> <span class="tag">${q.type}</span> 내 답 ${p===null||p===-1?'없음':CIR[p]} · 정답 ${CIR[q.a]}
+ <details${m==='o'?'':' open'}><summary>문제와 해설</summary><p class="qn">${q.q}</p>${q.fig?`<div class="scroll">${q.fig}</div>`:''}${optList(q,(j,x)=>`<li><div class="opt ${j===q.a?'right':j===p?'wrong':''}"><span class="bub">${CIR[j]}</span><span class="ot">${x}</span></div></li>`)}<div class="exp">${q.e}</div></details></li>`}).join('')}</ol>`;
+ sheet.innerHTML=h}
+let clearArm=false;
+function renderNotes(){V='notes';const a=load();let h=`<p class="lab">오답노트</p><p class="score">${a.length}<small> 문제</small></p><p>틀리거나 "모르겠음"을 누른 문제가 쌓입니다. 다시 풀어서 맞히면 노트에서 빠집니다.</p>
+ <div class="nav"><button type="button" class="btn sp" id="back">문제지로 돌아가기</button>${a.length?`<button type="button" class="btn warn" id="clear">${clearArm?'정말 모두 지울까요?':'모두 지우기'}</button><button type="button" class="btn pri" id="nrun">오답 다시 풀기</button>`:''}</div>`;
+ if(!a.length)h+='<p class="empty">아직 저장된 오답이 없습니다. 문제를 풀고 채점하면 틀린 문제가 여기에 모입니다.</p>';
+ else h+=`<ol class="rev">${a.slice().reverse().map((it,i)=>{const q=make(it);return`<li><b>${i+1}.</b> <span class="tag">${q.area} · ${q.type}</span><details><summary>문제와 해설</summary><p class="qn">${q.q}</p>${q.fig?`<div class="scroll">${q.fig}</div>`:''}${optList(q,(j,x)=>`<li><div class="opt ${j===q.a?'right':''}"><span class="bub">${CIR[j]}</span><span class="ot">${x}</span></div></li>`)}<div class="exp">${q.e}</div></details></li>`}).join('')}</ol>`;
+ sheet.innerHTML=h}
+function tick(){if(!S||S.done||V!=='quiz')return;const el=$('#clock');if(!el)return;const now=Date.now();
+ if(S.mode==='실전'){const rem=S.limit*1000-(now-S.t0);el.textContent='남은 시간 '+clk(rem);el.classList.toggle('late',rem<60000);if(rem<=0)finish()}
+ else{const q=S.qs[S.i];if(S.picks[S.i]!==null){el.textContent='';return}const s=Math.floor((now-S.qt)/1000);el.textContent=`${s}초 · 목표 ${q.t}초`;el.classList.toggle('late',s>q.t)}}
+const tmr=setInterval(tick,500);
+sheet.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='again'){start(build(st.area,st.n),st.mode);return}
+ if(b.id==='notes'){clearArm=false;renderNotes();return}
+ if(b.id==='back'){clearArm=false;V='quiz';if(S)render();else start(build(st.area,st.n),st.mode);return}
+ if(b.id==='clear'){if(!clearArm){clearArm=true;renderNotes();return}clearArm=false;save([]);upd();renderNotes();return}
+ if(b.id==='nrun'){const a=load();if(a.length)start(a.slice(-30),'연습',true);return}
+ if(b.id==='retry'){const items=S.qs.filter((q,i)=>S.picks[i]!==q.a).map(q=>({g:q.g,s:q.s}));start(items,'연습',S.fromNotes);return}
+ if(!S||S.done||V!=='quiz')return;
+ if(b.classList.contains('opt'))return choose(+b.dataset.j);
+ if(b.dataset.k!==undefined)return jump(+b.dataset.k);
+ if(b.id==='next')return go(1);if(b.id==='prev')return go(-1);if(b.id==='skip')return choose(-1);if(b.id==='quit'||b.id==='sub')return finish()});
+document.addEventListener('keydown',e=>{if(!S||S.done||V!=='quiz'||e.altKey||e.ctrlKey||e.metaKey)return;const k=e.key;
+ if(k>='1'&&k<='5'){choose(+k-1);e.preventDefault()}
+ else if(k==='Enter'&&!e.target.closest('button')){if(S.mode==='실전'||S.picks[S.i]!==null){go(1);e.preventDefault()}}
+ else if(k==='ArrowRight'&&(S.mode==='실전'||S.picks[S.i]!==null))go(1);
+ else if(k==='ArrowLeft'&&S.mode==='실전')go(-1)});
+$('#set').addEventListener('submit',e=>{e.preventDefault();start(build(st.area,st.n),st.mode)});
+$('#notesBtn').addEventListener('click',()=>{clearArm=false;renderNotes()});
+segs();upd();start(build(st.area,st.n),st.mode);
+}
+</script><script>try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}</script></body></html>
